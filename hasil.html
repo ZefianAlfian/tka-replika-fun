@@ -121,11 +121,11 @@
     tanggal: '',
     jenjang: 'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
     mapel: [
-      {nama:'Bahasa Indonesia', nilai:'700.00', predikat:'Baik'},
-      {nama:'Bahasa Inggris', nilai:'720.00', predikat:'Baik'},
-      {nama:'Matematika', nilai:'600.00', predikat:'Memadai'},
-      {nama:'Matematika Tingkat Lanjut', nilai:'580.00', predikat:'Memadai'},
-      {nama:'Biologi', nilai:'650.00', predikat:'Baik'}
+      {nama:'Bahasa Indonesia', nilai:'749.61', predikat:'Baik'},
+      {nama:'Bahasa Inggris', nilai:'733.20', predikat:'Baik'},
+      {nama:'Matematika', nilai:'720.68', predikat:'Memadai'},
+      {nama:'Matematika Tingkat Lanjut', nilai:'758.03', predikat:'Memadai'},
+      {nama:'Biologi', nilai:'715.86', predikat:'Baik'}
     ]
   };
   function badgeClass(p){
@@ -137,7 +137,7 @@
     return '';
   }
   let data;
-  try{ data = JSON.parse(localStorage.getItem('tka_data')||'null') || DEF; }catch(e){ data = DEF; }
+  try{ data = JSON.parse(localStorage.getItem('tka_data_v2')||'null') || DEF; }catch(e){ data = DEF; }
   // Identitas diambil dari yang diketik pengguna di halaman Masuk (sessionStorage).
   let ident = null;
   try{ ident = JSON.parse(sessionStorage.getItem('tka_identity')||'null'); }catch(e){}
