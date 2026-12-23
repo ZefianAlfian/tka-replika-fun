@@ -65,6 +65,7 @@
                             <circle cx="12" cy="10" r="2.5"></circle>
                         </svg>
                         
+                        <input type="hidden" name="provinsi" id="provinsi" value="">
                         <input class="form-control auth-input auth-combobox-input" type="text" id="provinsiSearch" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="provinsiListbox" required="" placeholder="Pilih atau cari provinsi">
                         <button type="button" class="auth-combobox-toggle" id="provinsiToggle" tabindex="-1" aria-label="Tampilkan daftar provinsi">
                             <svg class="auth-combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -209,57 +210,5 @@
 
 
 
-<script>
-(function(){
-  const form = document.getElementById('login-form');
-  const btn = document.getElementById('kt_sign_in_submit');
-  const overlay = document.getElementById('loadingOverlay');
-  function showErr(msg){
-    const m = document.getElementById('LoginFailed');
-    if(m){ const l=m.querySelector('.form-label[style]'); if(l) l.textContent = msg; }
-    alert(msg);
-  }
-  function validate(){
-    const prov = document.getElementById('provinsiSearch').value.trim();
-    const npsn = document.getElementById('npsn').value.trim();
-    const nisn = document.getElementById('nisn').value.trim();
-    const tgl = document.getElementById('tanggalLahir').value.trim();
-    if(!prov){ showErr('Provinsi wajib dipilih.'); return false; }
-    if(!npsn){ showErr('NPSN wajib diisi.'); return false; }
-    if(!nisn){ showErr('NISN wajib diisi.'); return false; }
-    if(!tgl){ showErr('Tanggal lahir wajib diisi.'); return false; }
-    return true;
-  }
-  function go(){
-    if(!validate()) return;
-    // Identitas asli dari input pengguna disimpan untuk ditampilkan di halaman hasil.
-    try{
-      const prov = document.getElementById('provinsiSearch').value.trim();
-      const npsn = document.getElementById('npsn').value.trim();
-      const nisn = document.getElementById('nisn').value.trim();
-      const tgl = document.getElementById('tanggalLahir').value.trim();
-      sessionStorage.setItem('tka_identity', JSON.stringify({provinsi:prov, npsn:npsn, nisn:nisn, tanggal:tgl}));
-    }catch(e){}
-    overlay.style.display = 'flex';
-    setTimeout(()=>{ location.href = 'hasil.html'; }, 1800);
-  }
-  if(btn) btn.addEventListener('click', go);
-  if(form) form.addEventListener('submit', (e)=>{ e.preventDefault(); go(); });
-  // combobox provinsi sederhana
-  const ps = document.getElementById('provinsiSearch');
-  const lb = document.getElementById('provinsiListbox');
-  if(ps && lb){
-    const opts = Array.from(lb.querySelectorAll('.auth-combobox-option'));
-    ps.addEventListener('input', ()=>{
-      const q = ps.value.toLowerCase();
-      lb.style.display = 'block';
-      let any=false;
-      opts.forEach(o=>{ const ok=(o.textContent||'').toLowerCase().includes(q); o.style.display = ok?'':'none'; if(ok) any=true; });
-      const em=document.getElementById('provinsiEmpty'); if(em) em.classList.toggle('is-hidden', any);
-    });
-    ps.addEventListener('focus', ()=>{ lb.style.display='block'; });
-    opts.forEach(o=>{ o.addEventListener('click', ()=>{ ps.value=o.textContent; lb.style.display='none'; }); });
-  }
-})();
-</script>
+<script src="assets/js/auth.js?v=1"></script>
 </body></html>
