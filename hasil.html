@@ -1,13 +1,19 @@
 <!DOCTYPE html><html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <base href="./">
+    
     
     <title>Hasil TKA | Pengumuman Hasil TKA</title>
     <meta name="description" content="Hasil Tes Kompetensi Akademik (TKA) Peserta">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <link rel="preconnect" href="#" crossorigin="">
-    <link href="assets/css/fonts.css" crossorigin="anonymous" rel="stylesheet" type="text/css">
-    <link href="assets/css/home.css" crossorigin="anonymous" rel="stylesheet" type="text/css">
+    <link href="assets/css/fonts.css?v=4" crossorigin="anonymous" rel="stylesheet" type="text/css">
+    <link href="assets/css/home.css?v=4" crossorigin="anonymous" rel="stylesheet" type="text/css">
     <link href="assets/images/logos/logo-nomenklatur.png" rel="icon" type="image/png" sizes="32x32">
+<style>
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:block;src:url("assets/webfonts/fa-solid-900.woff2?v=3") format("woff2"),url("assets/webfonts/fa-solid-900.woff?v=3") format("woff"),url("assets/webfonts/fa-solid-900.ttf?v=3") format("truetype")}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:400;font-display:block;src:url("assets/webfonts/fa-regular-400.woff2?v=3") format("woff2"),url("assets/webfonts/fa-regular-400.woff?v=3") format("woff"),url("assets/webfonts/fa-regular-400.ttf?v=3") format("truetype")}
+@font-face{font-family:"Font Awesome 5 Brands";font-style:normal;font-weight:400;font-display:block;src:url("assets/webfonts/fa-brands-400.woff2?v=3") format("woff2"),url("assets/webfonts/fa-brands-400.woff?v=3") format("woff"),url("assets/webfonts/fa-brands-400.ttf?v=3") format("truetype")}
+@font-face{font-family:Ki;font-style:normal;font-weight:400;font-display:block;src:url("assets/webfonts/Ki.woff?v=3") format("woff"),url("assets/webfonts/Ki.ttf?v=3") format("truetype")}
+</style>
 </head>
 <body class="home-page" data-auto-logout-ms="930000" data-auth-url="/Auth">
     <!--begin::Header-->
@@ -59,11 +65,11 @@
                 <dl class="home-identity-grid">
                     <div>
                         <dt>NISN</dt>
-                        <dd id="dNisn">0087608134</dd>
+                        <dd id="dNisn"></dd>
                     </div>
                     <div>
                         <dt>Tanggal Lahir</dt>
-                        <dd id="dTgl">3 September 2008</dd>
+                        <dd id="dTgl"></dd>
                     </div>
                 </dl>
             </div>
@@ -112,25 +118,24 @@
 <script>
 (function(){
   const DEF = {
-    nisn: '0087608134',
-    tanggal: '3 September 2008',
+    nisn: '',
+    tanggal: '',
     jenjang: 'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
     mapel: [
-      {nama:'Bahasa Indonesia', nilai:'694.61', predikat:'Baik'},
-      {nama:'Bahasa Inggris', nilai:'753.52', predikat:'Istimewa'},
-      {nama:'Matematika', nilai:'583.48', predikat:'Memadai'},
-      {nama:'Matematika Tingkat Lanjut', nilai:'516.26', predikat:'Memadai'},
-      {nama:'Biologi', nilai:'667.54', predikat:'Baik'}
+      {nama:'Bahasa Indonesia', nilai:'700.00', predikat:'Baik'},
+      {nama:'Bahasa Inggris', nilai:'720.00', predikat:'Baik'},
+      {nama:'Matematika', nilai:'600.00', predikat:'Memadai'},
+      {nama:'Matematika Tingkat Lanjut', nilai:'580.00', predikat:'Memadai'},
+      {nama:'Biologi', nilai:'650.00', predikat:'Baik'}
     ]
   };
-  const BADGE = {baik:'home-badge-baik', istimewa:'home-badge-baik', memadai:'home-badge-memadai', kurang:'home-badge-kurang'};
   function badgeClass(p){
-    const k=(p||'').toLowerCase();
-    if(k.includes('istimewa')) return 'home-badge-baik';
+    const k=(p||'').toLowerCase().trim();
+    if(k.includes('istimewa')) return 'home-badge-istimewa';
     if(k.includes('baik')) return 'home-badge-baik';
     if(k.includes('memadai')) return 'home-badge-memadai';
     if(k.includes('kurang')) return 'home-badge-kurang';
-    return 'home-badge-memadai';
+    return '';
   }
   let data;
   try{ data = JSON.parse(localStorage.getItem('tka_data')||'null') || DEF; }catch(e){ data = DEF; }

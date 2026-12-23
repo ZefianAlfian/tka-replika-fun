@@ -27,8 +27,8 @@ button.small{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8
 
   <div class="card">
     <div class="grid">
-      <div><label>NISN</label><input id="nisn" placeholder="0087608134"></div>
-      <div><label>Tanggal Lahir (tampilan)</label><input id="tanggal" placeholder="3 September 2008"></div>
+      <div><label>NISN</label><input id="nisn" placeholder="ketik NISN"></div>
+      <div><label>Tanggal Lahir (tampilan)</label><input id="tanggal" placeholder="contoh: 17082008"></div>
     </div>
     <div style="margin-top:10px"><label>Subjudul jenjang</label>
       <input id="jenjang" placeholder="Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027"></div>
@@ -51,14 +51,14 @@ button.small{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8
 </div>
 <script>
 const DEF = {
-  nisn:'0087608134', tanggal:'3 September 2008',
+  nisn:'', tanggal:'',
   jenjang:'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
   mapel:[
-    {nama:'Bahasa Indonesia', nilai:'694.61', predikat:'Baik'},
-    {nama:'Bahasa Inggris', nilai:'753.52', predikat:'Istimewa'},
-    {nama:'Matematika', nilai:'583.48', predikat:'Memadai'},
-    {nama:'Matematika Tingkat Lanjut', nilai:'516.26', predikat:'Memadai'},
-    {nama:'Biologi', nilai:'667.54', predikat:'Baik'}
+    {nama:'Bahasa Indonesia', nilai:'700.00', predikat:'Baik'},
+    {nama:'Bahasa Inggris', nilai:'720.00', predikat:'Baik'},
+    {nama:'Matematika', nilai:'600.00', predikat:'Memadai'},
+    {nama:'Matematika Tingkat Lanjut', nilai:'580.00', predikat:'Memadai'},
+    {nama:'Biologi', nilai:'650.00', predikat:'Baik'}
   ]
 };
 const PRED = ['Istimewa','Baik','Memadai','Kurang'];
