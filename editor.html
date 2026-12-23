@@ -54,15 +54,15 @@ const DEF = {
   nisn:'', tanggal:'',
   jenjang:'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
   mapel:[
-    {nama:'Bahasa Indonesia', nilai:'749.61', predikat:'Baik'},
-    {nama:'Bahasa Inggris', nilai:'733.20', predikat:'Baik'},
-    {nama:'Matematika', nilai:'720.68', predikat:'Memadai'},
-    {nama:'Matematika Tingkat Lanjut', nilai:'758.03', predikat:'Memadai'},
-    {nama:'Biologi', nilai:'715.86', predikat:'Baik'}
+    {nama:'Bahasa Indonesia', nilai:'749.61', predikat:'Istimewa'},
+    {nama:'Bahasa Inggris', nilai:'733.20', predikat:'Istimewa'},
+    {nama:'Matematika', nilai:'720.68', predikat:'Istimewa'},
+    {nama:'Matematika Tingkat Lanjut', nilai:'758.03', predikat:'Istimewa'},
+    {nama:'Biologi', nilai:'715.86', predikat:'Istimewa'}
   ]
 };
 const PRED = ['Istimewa','Baik','Memadai','Kurang'];
-let data = JSON.parse(localStorage.getItem('tka_data_v2')||'null') || DEF;
+let data = JSON.parse(localStorage.getItem('tka_data_v3')||'null') || DEF;
 
 function renderRows(){
   const box = document.getElementById('rows'); box.textContent='';
@@ -91,11 +91,11 @@ function collect(){
   data.nisn=document.getElementById('nisn').value.trim();
   data.tanggal=document.getElementById('tanggal').value.trim();
   data.jenjang=document.getElementById('jenjang').value.trim();
-  localStorage.setItem('tka_data_v2', JSON.stringify(data));
+  localStorage.setItem('tka_data_v3', JSON.stringify(data));
 }
 document.getElementById('add').onclick=()=>{data.mapel.push({nama:'',nilai:'',predikat:'Baik'}); renderRows();};
 document.getElementById('save').onclick=()=>{collect(); location.href='masuk.html';};
 document.getElementById('preview').onclick=()=>{collect(); location.href='hasil.html';};
-document.getElementById('reset').onclick=()=>{data=JSON.parse(JSON.stringify(DEF)); localStorage.setItem('tka_data_v2', JSON.stringify(data)); load();};
+document.getElementById('reset').onclick=()=>{data=JSON.parse(JSON.stringify(DEF)); localStorage.setItem('tka_data_v3', JSON.stringify(data)); load();};
 load();
 </script></body></html>
