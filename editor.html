@@ -29,6 +29,23 @@ footer.editor-footer a{color:#0b63f6;font-weight:600;text-decoration:none;overfl
 footer.editor-footer a:hover{text-decoration:underline}
 footer.editor-footer .repolink{display:inline-block;margin-top:2px}
 footer.editor-footer code{background:#f1f5fd;border:1px solid #dbe6fb;border-radius:5px;padding:1px 5px;font-size:11.5px;color:#1e3a8a}
+.host-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-top:22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.host-card h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.host-card h2 svg{width:18px;height:18px;color:#0b63f6;flex-shrink:0}
+.host-card .hsub{font-size:12px;color:#6b7280;margin:0 0 14px}
+.host-item{border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fbfcfe}
+.host-item:last-child{margin-bottom:0}
+.host-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.host-name{font-size:13.5px;font-weight:700;color:#111827}
+.host-tag{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag-best{background:#e3f6e8;color:#15803d;border:1px solid #c5ebd0}
+.tag-good{background:#e8f1ff;color:#1d4ed8;border:1px solid #c7d9fb}
+.tag-warn{background:#fff6de;color:#b45309;border:1px solid #fbe6ae}
+.host-item ul{margin:0;padding-left:18px;font-size:12px;line-height:1.65;color:#4b5563}
+.host-item ul li{margin-bottom:2px}
+.host-item .hlink{font-size:11.5px;color:#0b63f6;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.host-item .hlink:hover{text-decoration:underline}
+.host-note{font-size:11.5px;color:#9ca3af;margin-top:12px;line-height:1.6}
 </style>
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32-v3.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/icon-16-v3.png">
@@ -87,6 +104,104 @@ footer.editor-footer code{background:#f1f5fd;border:1px solid #dbe6fb;border-rad
       <b style="color:#b91c1c">DWYOR</b> — Do With Your Own Risk: pakai untuk keperluan pribadi dan tanggung jawab sendiri, jangan dipakai untuk menyesatkan orang lain atau kepentingan resmi.
     </p>
   </footer>
+
+  <section class="host-card" id="hosting">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="6" rx="2"/>
+        <rect x="3" y="14" width="18" height="6" rx="2"/>
+        <path d="M7 7h.01M7 17h.01"/>
+      </svg>
+      <span>Rekomendasi Penyedia Layanan Hosting</span>
+    </h2>
+    <p class="hsub">Situs ini murni statis (HTML + CSS + JS, tanpa backend). Hosting gratis di bawah ini sudah lebih dari cukup kalau mau trafik ramai — diurutkan dari yang paling cocok.</p>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">Cloudflare Pages</span>
+        <span class="host-tag tag-best">Paling cocok</span>
+      </div>
+      <ul>
+        <li><b>Request aset statis: gratis &amp; tanpa batas</b> (free maupun paid) — nggak ada tagihan bandwidth.</li>
+        <li>Build 500/bulan, 20.000 file per situs, 25 MiB per file — proyek ini cuma ~15 file / &lt;1 MB.</li>
+        <li>Custom domain (up to 100), HTTPS otomatis, CDN global, deploy langsung dari GitHub.</li>
+        <li>Cocok banget kalau kamu sudah pakai Cloudflare DNS (rizdev.ai.id sudah di sana).</li>
+      </ul>
+      <a class="hlink" href="https://developers.cloudflare.com/pages/functions/pricing/" target="_blank" rel="noopener noreferrer">docs: Cloudflare Pages pricing →</a>
+    </div>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">GitHub Pages</span>
+        <span class="host-tag tag-good">Gratis, simpel</span>
+      </div>
+      <ul>
+        <li><b>Soft limit 100 GB bandwidth/bulan</b> — untuk situs statis sebesar ini, itu jutaan page view.</li>
+        <li>Soft limit 10 build/jam, situs maksimal 1 GB, timeout deploy 10 menit.</li>
+        <li>Deploy langsung dari repo <code>ZefianAlfian/tka-replika-fun</code> (branch main, folder root).</li>
+        <li>Catatan: bukan untuk transaksi sensitif / e-commerce; situs statis iseng seperti ini aman.</li>
+      </ul>
+      <a class="hlink" href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener noreferrer">docs: GitHub Pages limits →</a>
+    </div>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">Vercel (Hobby)</span>
+        <span class="host-tag tag-good">Gratis, cepat</span>
+      </div>
+      <ul>
+        <li>±100 GB Fast Data Transfer + 1 juta CDN request/bulan di plan Hobby (gratis).</li>
+        <li>HTTPS otomatis, preview deployment per commit, import langsung dari GitHub.</li>
+        <li>Wajib non-komersial di Hobby; fair use: static site termasuk yang diizinkan.</li>
+      </ul>
+      <a class="hlink" href="https://vercel.com/docs/limits/fair-use-guidelines" target="_blank" rel="noopener noreferrer">docs: Vercel fair use →</a>
+    </div>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">Netlify (Free)</span>
+        <span class="host-tag tag-warn">Perhatikan kuota</span>
+      </div>
+      <ul>
+        <li>Model terbaru: <b>300 credits/bulan</b> (bukan kuota GB terpisah). Deploy produksi 15 credits, bandwidth 20 credits/GB → praktis ±15 GB/bulan.</li>
+        <li>Cukup untuk skala kecil–sedang, tapi kalau viral cepat habis dan situs di-pause.</li>
+        <li>Deploy drag-and-drop folder atau connect GitHub, HTTPS otomatis.</li>
+      </ul>
+      <a class="hlink" href="https://netlify.com/blog/introducing-netlify-free-plan" target="_blank" rel="noopener noreferrer">blog: Netlify Free plan →</a>
+    </div>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">Firebase Hosting (Spark)</span>
+        <span class="host-tag tag-warn">Kuota harian</span>
+      </div>
+      <ul>
+        <li>Gratis: 10 GB storage, <b>360 MB transfer/hari</b> (±10 GB/bulan).</li>
+        <li>Custom domain + SSL + CDN global termasuk.</li>
+        <li>Cocok buat cadangan/mirror, kurang ideal kalau targetnya trafik besar mendadak.</li>
+      </ul>
+      <a class="hlink" href="https://firebase.google.com/docs/hosting/usage-quotas-pricing" target="_blank" rel="noopener noreferrer">docs: Firebase Hosting quotas →</a>
+    </div>
+
+    <div class="host-item">
+      <div class="host-head">
+        <span class="host-name">Neocities (Free)</span>
+        <span class="host-tag tag-warn">Alternatif</span>
+      </div>
+      <ul>
+        <li>Gratis: 1 GB storage, <b>200 GB bandwidth/bulan</b>, tanpa iklan.</li>
+        <li>Upload manual (atau via CLI), nggak ada build step — cocok karena proyek ini file statis polos.</li>
+        <li>Kurang fleksibel untuk custom domain di plan gratis.</li>
+      </ul>
+      <a class="hlink" href="https://neocities.org/supporter" target="_blank" rel="noopener noreferrer">info: Neocities limits →</a>
+    </div>
+
+    <p class="host-note">
+      Semua angka di atas dari dokumentasi resmi masing-masing penyedia (dicek Desember 2026) dan bisa berubah sewaktu-waktu —
+      cek lagi halaman pricing-nya sebelum dipakai. Karena proyek ini nol backend, nggak ada risiko kuota function/database:
+      yang dihitung cuma bandwidth file statis.
+    </p>
+  </section>
 </div>
 <script>
 const DEF = {
