@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <base href="./">
+    
+    <title>Masuk | Pengumuman Hasil TKA</title>
+    <meta name="description" content="Pengumuman Hasil TKA Peserta">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="preconnect" href="#" crossorigin="">
+    <link href="assets/css/fonts.css" crossorigin="anonymous" rel="stylesheet">
+    <link href="assets/css/style.bundle.min.css" crossorigin="anonymous" rel="stylesheet">
+    <link href="assets/css/layout.bundle.min.css" crossorigin="anonymous" rel="stylesheet">
+    <link href="assets/css/custom.css" crossorigin="anonymous" rel="stylesheet">
+    <link href="assets/css/auth.css" crossorigin="anonymous" rel="stylesheet" type="text/css">
+    <link href="assets/images/logos/logo-nomenklatur.png" rel="icon" type="image/png" sizes="32x32">
+</head>
+<body id="kt_body" class="auth-page">
+    <!--begin::Loading Overlay-->
+    <div id="loadingOverlay" class="auth-loading-overlay" role="status" aria-live="polite" aria-busy="true" style="display: none;">
+        <div class="auth-loading-content">
+            <div class="auth-loading-spinner"></div>
+            <p class="auth-loading-title">Verifikasi Data Peserta...</p>
+            <p class="auth-loading-subtitle">Silahkan tunggu beberapa saat.</p>
+        </div>
+    </div>
+    <!--end::Loading Overlay-->
+
+    <main class="auth-main">
+        <!--begin::Intro-->
+        <section class="auth-intro">
+            <img src="assets/images/logos/logo-nomenklatur.png" class="auth-logo" alt="ANBK">
+            <h1 class="auth-title">Pengumuman Hasil<br>TKA Peserta</h1>
+            <p class="auth-subtitle">Silahkan pilih provinsi serta masukkan NPSN, NISN, dan tanggal lahir Anda untuk melihat hasil Tes Kompetensi Akademik (TKA).</p>
+                <div class="auth-schedule">
+                    <svg class="auth-schedule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    <p class="auth-schedule-text">Jadwal akses 23 Desember 2026: Timur 13.00 WIB, Tengah 14.00 WIB, Barat 1 15.00 WIB, Barat 2 16.00 WIB.</p>
+                </div>
+        </section>
+        <!--end::Intro-->
+        <!--begin::Card-->
+        <section class="auth-card">
+            <!--begin::Form-->
+            <form id="login-form" class="form" method="post" action="#" novalidate="">
+                
+                <h2 class="auth-card-title">Masuk</h2>
+                <p class="auth-card-subtitle">Masukkan data diri Anda!</p>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="provinsiSearch">Provinsi</label>
+                    <div class="auth-input-wrap auth-combobox" id="provinsiCombobox">
+                        <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+                            <circle cx="12" cy="10" r="2.5"></circle>
+                        </svg>
+                        
+                        <input class="form-control auth-input auth-combobox-input" type="text" id="provinsiSearch" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="provinsiListbox" required="" placeholder="Pilih atau cari provinsi">
+                        <button type="button" class="auth-combobox-toggle" id="provinsiToggle" tabindex="-1" aria-label="Tampilkan daftar provinsi">
+                            <svg class="auth-combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <ul class="auth-combobox-list" id="provinsiListbox" role="listbox" aria-label="Daftar Provinsi">
+                                <li class="auth-combobox-option" role="option" data-value="Aceh" aria-selected="false">Aceh</li>
+                                <li class="auth-combobox-option" role="option" data-value="Bali" aria-selected="false">Bali</li>
+                                <li class="auth-combobox-option" role="option" data-value="Bangka Belitung" aria-selected="false">Bangka Belitung</li>
+                                <li class="auth-combobox-option" role="option" data-value="Banten" aria-selected="false">Banten</li>
+                                <li class="auth-combobox-option" role="option" data-value="Bengkulu" aria-selected="false">Bengkulu</li>
+                                <li class="auth-combobox-option" role="option" data-value="DI Yogyakarta" aria-selected="false">DI Yogyakarta</li>
+                                <li class="auth-combobox-option" role="option" data-value="DKI Jakarta" aria-selected="false">DKI Jakarta</li>
+                                <li class="auth-combobox-option" role="option" data-value="Gorontalo" aria-selected="false">Gorontalo</li>
+                                <li class="auth-combobox-option" role="option" data-value="Jambi" aria-selected="false">Jambi</li>
+                                <li class="auth-combobox-option" role="option" data-value="Jawa Barat" aria-selected="false">Jawa Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Jawa Tengah" aria-selected="false">Jawa Tengah</li>
+                                <li class="auth-combobox-option" role="option" data-value="Jawa Timur" aria-selected="false">Jawa Timur</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kalimantan Barat" aria-selected="false">Kalimantan Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kalimantan Selatan" aria-selected="false">Kalimantan Selatan</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kalimantan Tengah" aria-selected="false">Kalimantan Tengah</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kalimantan Timur" aria-selected="false">Kalimantan Timur</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kalimantan Utara" aria-selected="false">Kalimantan Utara</li>
+                                <li class="auth-combobox-option" role="option" data-value="Kepulauan Riau" aria-selected="false">Kepulauan Riau</li>
+                                <li class="auth-combobox-option" role="option" data-value="Lampung" aria-selected="false">Lampung</li>
+                                <li class="auth-combobox-option" role="option" data-value="Maluku" aria-selected="false">Maluku</li>
+                                <li class="auth-combobox-option" role="option" data-value="Maluku Utara" aria-selected="false">Maluku Utara</li>
+                                <li class="auth-combobox-option" role="option" data-value="Nusa Tenggara Barat" aria-selected="false">Nusa Tenggara Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Nusa Tenggara Timur" aria-selected="false">Nusa Tenggara Timur</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua" aria-selected="false">Papua</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua Barat" aria-selected="false">Papua Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua Barat Daya" aria-selected="false">Papua Barat Daya</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua Pegunungan" aria-selected="false">Papua Pegunungan</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua Selatan" aria-selected="false">Papua Selatan</li>
+                                <li class="auth-combobox-option" role="option" data-value="Papua Tengah" aria-selected="false">Papua Tengah</li>
+                                <li class="auth-combobox-option" role="option" data-value="Riau" aria-selected="false">Riau</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sulawesi Barat" aria-selected="false">Sulawesi Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sulawesi Selatan" aria-selected="false">Sulawesi Selatan</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sulawesi Tengah" aria-selected="false">Sulawesi Tengah</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sulawesi Tenggara" aria-selected="false">Sulawesi Tenggara</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sulawesi Utara" aria-selected="false">Sulawesi Utara</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sumatera Barat" aria-selected="false">Sumatera Barat</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sumatera Selatan" aria-selected="false">Sumatera Selatan</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sumatera Utara" aria-selected="false">Sumatera Utara</li>
+                                <li class="auth-combobox-option" role="option" data-value="Sekolah Indonesia" aria-selected="false">Sekolah Indonesia</li>
+                            <li class="auth-combobox-empty is-hidden" id="provinsiEmpty">Provinsi tidak ditemukan.</li>
+                        </ul>
+                    </div>
+                    <span id="provinsi-error" class="auth-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="npsn">NPSN</label>
+                    <div class="auth-input-wrap">
+                        <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="5" width="19" height="14" rx="2"></rect>
+                            <circle cx="8.5" cy="10.5" r="2"></circle>
+                            <path d="M5.5 15.5c.6-1.5 1.8-2.2 3-2.2s2.4.7 3 2.2"></path>
+                            <path d="M14.5 10h4M14.5 14h4"></path>
+                        </svg>
+                        <input class="form-control auth-input" type="text" name="npsn" id="npsn" inputmode="text" pattern="[a-zA-Z0-9]+" autocomplete="off" required="" placeholder="Masukkan NPSN">
+                    </div>
+                    <span id="npsn-error" class="auth-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="nisn">NISN</label>
+                    <div class="auth-input-wrap">
+                        <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.500 8 6.500"></path>
+                        </svg>
+                        <input class="form-control auth-input" type="text" name="nisn" id="nisn" inputmode="numeric" autocomplete="off" required="" placeholder="Masukkan NISN" maxlength="10">
+                    </div>
+                    <span id="nisn-error" class="auth-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="tanggalLahir">Tanggal Lahir</label>
+                    <div class="auth-input-wrap">
+                        <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect>
+                            <path d="M3.5 10h17M8 3v4M16 3v4"></path>
+                        </svg>
+                        <input class="form-control auth-input" type="text" name="tanggalLahir" id="tanggalLahir" autocomplete="off" required="" placeholder="ddmmyyyy" maxlength="10">
+                    </div>
+                    <span id="tanggalLahir-error" class="auth-error"></span>
+                </div>
+
+                
+                
+
+                <!--begin::Submit button-->
+                <button type="button" id="kt_sign_in_submit" class="btn btn-primary btn-block auth-submit " data-sitekey="" data-callback="onSubmit" data-action="login" data-recaptcha-enabled="false" data-replica="1">
+                    Masuk
+                </button>
+                <!--end::Submit button-->
+
+                <div class="auth-info">
+                    <svg class="auth-info-icon" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="16" fill="currentColor"></circle>
+                        <circle cx="16" cy="10" r="1.800" fill="#fff"></circle>
+                        <rect x="14.500" y="14" width="3" height="9.500" rx="1.500" fill="#fff"></rect>
+                    </svg>
+                    <div>
+                        <p class="auth-info-title">Informasi</p>
+                        <p class="auth-info-text">Portal ini hanya dapat diakses pada periode pengumuman hasil TKA. Pastikan Anda menyimpan kartu ujian Anda dengan baik.</p>
+                            <i class="auth-info-text auth-info-note mt-3">
+                                <span class="note-highlight">*</span>Peserta dapat login pada tanggal <br><span class="note-highlight">23 Desember 2026</span>
+                            </i>
+                    </div>
+                </div>
+            </form>
+            <!--end::Form-->
+        </section>
+        <!--end::Card-->
+    </main>
+
+    <footer class="auth-footer">© 2026 Kementerian Pendidikan Dasar dan Menengah</footer>
+
+    <!--begin::modal error login-->
+    <div class="modal fade" id="LoginFailed" tabindex="-1" aria-hidden="true" data-show-error="false">
+        <div class="modal-dialog modal-dialog-centered modal-custom modal-dialog-product w-lg-350px">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <span>
+                            <img src="assets/images/icon/ic_error.svg" alt="">
+                    </span><br><br>
+                        <label class="form-label"><font color="red"><b>Error</b></font></label><br>
+                    <label class="form-label" style="white-space: pre-line;"></label><br><br>
+                    <button id="ViewModalClose" type="button" class="btn btn-primary w-lg-150px" data-dismiss="modal">
+                        Ok
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::modal error login-->
+
+    
+
+
+
+<script>
+(function(){
+  const form = document.getElementById('login-form');
+  const btn = document.getElementById('kt_sign_in_submit');
+  const overlay = document.getElementById('loadingOverlay');
+  function showErr(msg){
+    const m = document.getElementById('LoginFailed');
+    if(m){ const l=m.querySelector('.form-label[style]'); if(l) l.textContent = msg; }
+    alert(msg);
+  }
+  function validate(){
+    const prov = document.getElementById('provinsiSearch').value.trim();
+    const npsn = document.getElementById('npsn').value.trim();
+    const nisn = document.getElementById('nisn').value.trim();
+    const tgl = document.getElementById('tanggalLahir').value.trim();
+    if(!prov){ showErr('Provinsi wajib dipilih.'); return false; }
+    if(!npsn){ showErr('NPSN wajib diisi.'); return false; }
+    if(!nisn){ showErr('NISN wajib diisi.'); return false; }
+    if(!tgl){ showErr('Tanggal lahir wajib diisi.'); return false; }
+    return true;
+  }
+  function go(){
+    if(!validate()) return;
+    // Identitas asli dari input pengguna disimpan untuk ditampilkan di halaman hasil.
+    try{
+      const prov = document.getElementById('provinsiSearch').value.trim();
+      const npsn = document.getElementById('npsn').value.trim();
+      const nisn = document.getElementById('nisn').value.trim();
+      const tgl = document.getElementById('tanggalLahir').value.trim();
+      sessionStorage.setItem('tka_identity', JSON.stringify({provinsi:prov, npsn:npsn, nisn:nisn, tanggal:tgl}));
+    }catch(e){}
+    overlay.style.display = 'flex';
+    setTimeout(()=>{ location.href = 'hasil.html'; }, 1800);
+  }
+  if(btn) btn.addEventListener('click', go);
+  if(form) form.addEventListener('submit', (e)=>{ e.preventDefault(); go(); });
+  // combobox provinsi sederhana
+  const ps = document.getElementById('provinsiSearch');
+  const lb = document.getElementById('provinsiListbox');
+  if(ps && lb){
+    const opts = Array.from(lb.querySelectorAll('.auth-combobox-option'));
+    ps.addEventListener('input', ()=>{
+      const q = ps.value.toLowerCase();
+      lb.style.display = 'block';
+      let any=false;
+      opts.forEach(o=>{ const ok=(o.textContent||'').toLowerCase().includes(q); o.style.display = ok?'':'none'; if(ok) any=true; });
+      const em=document.getElementById('provinsiEmpty'); if(em) em.classList.toggle('is-hidden', any);
+    });
+    ps.addEventListener('focus', ()=>{ lb.style.display='block'; });
+    opts.forEach(o=>{ o.addEventListener('click', ()=>{ ps.value=o.textContent; lb.style.display='none'; }); });
+  }
+})();
+</script>
+</body></html>

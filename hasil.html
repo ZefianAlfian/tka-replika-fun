@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <base href="./">
+    
+    <title>Hasil TKA | Pengumuman Hasil TKA</title>
+    <meta name="description" content="Hasil Tes Kompetensi Akademik (TKA) Peserta">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="preconnect" href="#" crossorigin="">
+    <link href="assets/css/fonts.css" crossorigin="anonymous" rel="stylesheet" type="text/css">
+    <link href="assets/css/home.css" crossorigin="anonymous" rel="stylesheet" type="text/css">
+    <link href="assets/images/logos/kemendikbud.png" rel="icon" type="image/png" sizes="32x32">
+</head>
+<body class="home-page" data-auto-logout-ms="930000" data-auth-url="/Auth">
+    <!--begin::Header-->
+    <header class="home-header">
+        <div class="home-header-shapes" aria-hidden="true"></div>
+        <div class="home-header-inner">
+            <div class="home-brand">
+                <div class="home-brand-logo-wrap">
+                    <img src="assets/images/logos/kemendikdasmen_sekunder.png" class="home-brand-logo" alt="Kemendikdasmen">
+                </div>
+                <div class="home-brand-divider" aria-hidden="true"></div>
+                <div class="home-brand-text">
+                    <div class="home-brand-name">Pusat Asesmen Pendidikan</div>
+                    <div class="home-brand-sub">BKPDM</div>
+                </div>
+            </div>
+        </div>
+
+        <!--begin::User Profile Info & Logout-->
+        <div class="home-user-menu" id="userMenuDropdown">
+            <div class="home-header-action" aria-label="Profil Peserta">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            </div>
+            <form id="logout-form" method="post" action="#">
+                
+                <button type="submit" class="home-logout-btn">
+                    Logout
+                </button>
+            </form>
+        </div>
+        <!--end::User Profile Info & Logout-->
+    </header>
+    <!--end::Header-->
+
+    <main class="home-main">
+        <section class="home-card">
+            <h1 class="home-title">Hasil TKA Anda</h1>
+            <p class="home-subtitle-badge">
+                Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027
+            </p>
+            <p class="home-subtitle">
+                Berikut adalah hasil Tes Kompetensi Akademik (TKA) Anda.<br>
+                Tanggal dan waktu akses hasil ditampilkan di bawah ini.
+            </p>
+
+            <!--begin::Identitas-->
+            <div class="home-panel home-identity">
+                <h2 class="home-panel-title">Identitas Peserta</h2>
+                <dl class="home-identity-grid">
+                    <div>
+                        <dt>NISN</dt>
+                        <dd id="dNisn">0087608134</dd>
+                    </div>
+                    <div>
+                        <dt>Tanggal Lahir</dt>
+                        <dd id="dTgl">3 September 2008</dd>
+                    </div>
+                </dl>
+            </div>
+            <!--end::Identitas-->
+
+            <!--begin::Hasil Tes-->
+            <div class="home-panel home-result">
+                <h2 class="home-panel-title">Hasil Tes</h2>
+                <div class="home-table-wrap">
+                    <table class="home-table">
+                        <thead>
+                            <tr>
+                                <th class="home-col-no">No</th>
+                                <th>Mata Pelajaran</th>
+                                <th class="home-col-center">Nilai Akhir</th>
+                                <th class="home-col-center">Kategori</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="home-info">
+                    <i class="fas fa-info-circle home-info-icon" aria-hidden="true"></i>
+                    <div>
+                        <p class="home-info-title">Informasi</p>
+                        <ul class="home-info-list">
+                            <li>Hasil TKA yang ditampilkan pada halaman ini bukan Sertifikat Hasil Tes Kemampuan Akademik (SHTKA). SHTKA akan diterbitkan dalam bentuk sertifikat yang dicetak dan didistribusikan oleh masing-masing satuan pendidikan.</li>
+                            <li>Simbol (-) pada kolom nilai menunjukkan bahwa peserta tidak mengikuti pelaksanaan TKA pada mata pelajaran tersebut.</li>
+                            <li>Simbol (--) pada kolom nilai menunjukkan bahwa peserta berhasil login ke aplikasi TKA, tetapi tidak mengerjakan soal pada mata pelajaran tersebut.</li>
+                            <li>Untuk memperoleh informasi lebih lanjut mengenai hasil TKA Anda, silakan menghubungi pihak sekolah.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!--end::Hasil Tes-->
+        </section>
+    </main>
+
+    <footer class="home-footer">© 2026 Kementerian Pendidikan Dasar dan Menengah</footer>
+
+    
+
+
+
+<script>
+(function(){
+  const DEF = {
+    nisn: '0087608134',
+    tanggal: '3 September 2008',
+    jenjang: 'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
+    mapel: [
+      {nama:'Bahasa Indonesia', nilai:'694.61', predikat:'Baik'},
+      {nama:'Bahasa Inggris', nilai:'753.52', predikat:'Istimewa'},
+      {nama:'Matematika', nilai:'583.48', predikat:'Memadai'},
+      {nama:'Matematika Tingkat Lanjut', nilai:'516.26', predikat:'Memadai'},
+      {nama:'Biologi', nilai:'667.54', predikat:'Baik'}
+    ]
+  };
+  const BADGE = {baik:'home-badge-baik', istimewa:'home-badge-baik', memadai:'home-badge-memadai', kurang:'home-badge-kurang'};
+  function badgeClass(p){
+    const k=(p||'').toLowerCase();
+    if(k.includes('istimewa')) return 'home-badge-baik';
+    if(k.includes('baik')) return 'home-badge-baik';
+    if(k.includes('memadai')) return 'home-badge-memadai';
+    if(k.includes('kurang')) return 'home-badge-kurang';
+    return 'home-badge-memadai';
+  }
+  let data;
+  try{ data = JSON.parse(localStorage.getItem('tka_data')||'null') || DEF; }catch(e){ data = DEF; }
+  // Identitas diambil dari yang diketik pengguna di halaman Masuk (sessionStorage).
+  let ident = null;
+  try{ ident = JSON.parse(sessionStorage.getItem('tka_identity')||'null'); }catch(e){}
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function formatTanggal(raw){
+    if(!raw) return '';
+    const s = String(raw).trim();
+    // format yang diharapkan halaman Masuk: ddmmyyyy (8 digit) atau dd-mm-yyyy
+    const digits = s.replace(/[^0-9]/g,'');
+    if(digits.length === 8){
+      const d = parseInt(digits.slice(0,2),10), m = parseInt(digits.slice(2,4),10), y = parseInt(digits.slice(4,8),10);
+      if(m>=1 && m<=12 && d>=1 && d<=31) return `${d} ${BULAN[m-1]} ${y}`;
+    }
+    // fallback: format YYYY-MM-DD
+    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(iso){ const y=iso[1], m=parseInt(iso[2],10), d=parseInt(iso[3],10); if(m>=1&&m<=12) return `${d} ${BULAN[m-1]} ${y}`; }
+    return s;
+  }
+  const nisnTampil = (ident && ident.nisn) ? ident.nisn : (data.nisn || '');
+  const tglTampil = (ident && ident.tanggal) ? formatTanggal(ident.tanggal) : (data.tanggal || '');
+  document.getElementById('dNisn').textContent = nisnTampil;
+  document.getElementById('dTgl').textContent = tglTampil;
+  const sub = document.querySelector('.home-subtitle-badge');
+  if(sub && data.jenjang) sub.textContent = data.jenjang;
+  const tb = document.getElementById('rows');
+  tb.textContent = '';
+  (data.mapel||[]).forEach((m,i)=>{
+    const tr = document.createElement('tr');
+    const tdNo=document.createElement('td'); tdNo.className='home-col-no'; tdNo.textContent=String(i+1);
+    const tdNama=document.createElement('td'); tdNama.textContent=m.nama||'';
+    const tdNilai=document.createElement('td'); tdNilai.className='home-col-center'; tdNilai.textContent=m.nilai||'';
+    const tdKat=document.createElement('td'); tdKat.className='home-col-center';
+    const sp=document.createElement('span'); sp.className='home-badge '+badgeClass(m.predikat); sp.textContent=m.predikat||'';
+    tdKat.appendChild(sp);
+    tr.append(tdNo,tdNama,tdNilai,tdKat);
+    tb.appendChild(tr);
+  });
+})();
+</script>
+</body></html>

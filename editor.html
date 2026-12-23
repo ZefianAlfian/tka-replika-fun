@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Replika TKA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#f5f6fa;color:#111827;padding:22px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#6b7280;font-size:13px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#6b7280;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #3699ff33;border-color:#3699ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:1.6fr 1fr 1fr 34px;gap:8px;margin-bottom:8px;align-items:end}
+.del{height:38px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:8px;cursor:pointer;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+button.main{background:#3699ff;color:#fff;border:0;padding:11px 18px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+button.ghost{background:#fff;border:1px solid #d1d5db;padding:11px 16px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
+button.small{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8px 12px;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hint{font-size:11.5px;color:#9ca3af;margin-top:8px}
+</style></head><body>
+<div class="wrap">
+  <h1>Editor Replika TKA</h1>
+  <p class="sub">Atur identitas, mapel, nilai, dan predikat. Lalu buka halaman <b>Masuk</b> → tombol Masuk → tampil <b>Hasil</b>.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>NISN</label><input id="nisn" placeholder="0087608134"></div>
+      <div><label>Tanggal Lahir (tampilan)</label><input id="tanggal" placeholder="3 September 2008"></div>
+    </div>
+    <div style="margin-top:10px"><label>Subjudul jenjang</label>
+      <input id="jenjang" placeholder="Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <label style="margin:0">Daftar Mapel</label>
+      <button class="small" id="add">+ Tambah mapel</button>
+    </div>
+    <div id="rows"></div>
+    <div class="hint">Predikat: Istimewa / Baik / Memadai / Kurang. Boleh ketik bebas — warna badge ikut kata kuncinya.</div>
+  </div>
+
+  <div class="btns">
+    <button class="main" id="save">Simpan &amp; Buka Halaman Masuk</button>
+    <button class="ghost" id="preview">Lihat Hasil Langsung</button>
+    <button class="ghost" id="reset">Reset ke default</button>
+  </div>
+</div>
+<script>
+const DEF = {
+  nisn:'0087608134', tanggal:'3 September 2008',
+  jenjang:'Jenjang SMA/MA, SMK/MAK, dan Sederajat | Tahun Pelajaran 2026/2027',
+  mapel:[
+    {nama:'Bahasa Indonesia', nilai:'694.61', predikat:'Baik'},
+    {nama:'Bahasa Inggris', nilai:'753.52', predikat:'Istimewa'},
+    {nama:'Matematika', nilai:'583.48', predikat:'Memadai'},
+    {nama:'Matematika Tingkat Lanjut', nilai:'516.26', predikat:'Memadai'},
+    {nama:'Biologi', nilai:'667.54', predikat:'Baik'}
+  ]
+};
+const PRED = ['Istimewa','Baik','Memadai','Kurang'];
+let data = JSON.parse(localStorage.getItem('tka_data')||'null') || DEF;
+
+function renderRows(){
+  const box = document.getElementById('rows'); box.textContent='';
+  data.mapel.forEach((m,i)=>{
+    const row = document.createElement('div'); row.className='row';
+    const n=document.createElement('input'); n.value=m.nama||''; n.placeholder='Nama mapel';
+    const v=document.createElement('input'); v.value=m.nilai||''; v.placeholder='Nilai';
+    const p=document.createElement('input'); p.value=m.predikat||''; p.placeholder='Predikat'; p.setAttribute('list','predlist');
+    n.oninput=()=>{data.mapel[i].nama=n.value}; v.oninput=()=>{data.mapel[i].nilai=v.value}; p.oninput=()=>{data.mapel[i].predikat=p.value};
+    const b=document.createElement('button'); b.className='del'; b.textContent='×';
+    b.onclick=()=>{data.mapel.splice(i,1); renderRows();};
+    row.append(n,v,p,b); box.append(row);
+  });
+}
+const dl=document.createElement('datalist'); dl.id='predlist';
+PRED.forEach(x=>{const o=document.createElement('option'); o.value=x; dl.append(o)});
+document.body.append(dl);
+
+function load(){
+  document.getElementById('nisn').value=data.nisn||'';
+  document.getElementById('tanggal').value=data.tanggal||'';
+  document.getElementById('jenjang').value=data.jenjang||'';
+  renderRows();
+}
+function collect(){
+  data.nisn=document.getElementById('nisn').value.trim();
+  data.tanggal=document.getElementById('tanggal').value.trim();
+  data.jenjang=document.getElementById('jenjang').value.trim();
+  localStorage.setItem('tka_data', JSON.stringify(data));
+}
+document.getElementById('add').onclick=()=>{data.mapel.push({nama:'',nilai:'',predikat:'Baik'}); renderRows();};
+document.getElementById('save').onclick=()=>{collect(); location.href='index.html';};
+document.getElementById('preview').onclick=()=>{collect(); location.href='hasil.html';};
+document.getElementById('reset').onclick=()=>{data=JSON.parse(JSON.stringify(DEF)); localStorage.setItem('tka_data', JSON.stringify(data)); load();};
+load();
+</script></body></html>

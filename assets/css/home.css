@@ -1,0 +1,149 @@
+@charset "utf-8";
+
+*, ::before, ::after { box-sizing: border-box; }
+
+.home-page { min-height: 100vh; margin: 0px; display: flex; flex-direction: column; font-family: Poppins, Helvetica, sans-serif; font-size: 15px; color: rgb(20, 33, 61); background-color: rgb(247, 249, 252); }
+
+.home-page p, .home-page h1, .home-page h2, .home-page dl, .home-page dd, .home-page ul { margin: 0px; padding: 0px; }
+
+.home-header { position: relative; height: 150px; background-color: rgb(0, 47, 138); }
+
+.home-header-shapes { position: absolute; inset: 0px; overflow: hidden; pointer-events: none; }
+
+.home-header-shapes::before, .home-header-shapes::after { content: ""; position: absolute; border-radius: 36px; transform: rotate(24deg); }
+
+.home-header-shapes::before { top: -150px; left: -110px; width: 250px; height: 250px; background-color: rgb(10, 75, 196); }
+
+.home-header-shapes::after { top: 50px; left: -90px; width: 280px; height: 250px; background-color: rgb(11, 95, 232); opacity: 0.85; }
+
+.home-header-inner { position: relative; z-index: 1; max-width: 1104px; margin: 0px auto; padding: 20px 16px 0px; }
+
+.home-brand { display: flex; align-items: center; gap: 16px; color: rgb(255, 255, 255); }
+
+.home-brand-logo-wrap { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px 12px 6px 8px; background-color: rgb(255, 255, 255); border-radius: 999px; }
+
+.home-brand-logo { display: block; width: 230px; height: auto; object-fit: contain; }
+
+.home-brand-divider { width: 2px; height: 3.5rem; flex-shrink: 0; background-color: rgb(255, 255, 255); border-radius: 2px; }
+
+.home-brand-text { display: flex; flex-direction: column; gap: 4px; }
+
+.home-brand-name { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: 0.2px; }
+
+.home-brand-sub { font-size: 16.5px; font-weight: 600; line-height: 1.2; letter-spacing: 3px; opacity: 0.95; }
+
+.home-user-menu { position: absolute; z-index: 100; top: 14px; right: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+
+.home-header-action { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; font-size: 22px; color: rgb(11, 99, 246); background-color: rgb(255, 255, 255); border-radius: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px; }
+
+.home-user-name { font-size: 14px; font-weight: 700; line-height: 1.25; color: rgb(255, 255, 255); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; margin: 0px; }
+
+.home-user-menu form { display: flex; justify-content: center; width: 100%; margin: 0px; }
+
+.home-logout-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 18px; background-color: rgb(37, 164, 247); color: rgb(255, 255, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; line-height: 1.4; transition: background-color 0.15s, transform 0.1s; }
+
+.home-logout-btn:hover { background-color: rgb(14, 142, 228); }
+
+.home-logout-btn:active { transform: scale(0.98); }
+
+.home-logout-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.home-main { position: relative; z-index: 2; flex: 1 1 auto; width: 100%; max-width: 1068px; margin: -46px auto 0px; padding: 0px 16px; }
+
+.home-card { padding: 20px 30px; background-color: rgb(255, 255, 255); border-radius: 12px; box-shadow: rgba(20, 33, 61, 0.07) 0px 10px 40px; }
+
+.home-title { font-size: 32px; font-weight: 700; text-align: center; color: rgb(15, 27, 61); }
+
+.home-subtitle { line-height: 1.65; text-align: center; color: rgb(91, 101, 119); margin-top: 12px !important; margin-bottom: 22px !important; }
+
+.home-panel { border: 1px solid rgb(233, 237, 243); border-radius: 10px; }
+
+.home-panel-title { font-size: 19px; font-weight: 600; color: rgb(15, 27, 61); }
+
+.home-identity { padding: 24px 30px 28px; }
+
+.home-identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px !important; padding: 0px 4px !important; }
+
+.home-identity-grid dt { font-size: 14.5px; font-weight: 400; color: rgb(91, 101, 119); }
+
+.home-identity-grid dd { margin-top: 6px; font-size: 18px; font-weight: 500; color: rgb(20, 33, 61); }
+
+.home-result { padding: 22px 13px 14px 24px; margin-top: 1rem; }
+
+.home-table-wrap { margin-top: 12px; overflow-x: auto; }
+
+.home-table { width: 100%; border-collapse: collapse; }
+
+.home-table th, .home-table td { padding: 13px 16px; text-align: left; white-space: nowrap; }
+
+.home-table thead th { font-size: 15px; font-weight: 600; color: rgb(20, 33, 61); background-color: rgb(244, 246, 250); }
+
+.home-table thead th:first-child { border-radius: 6px 0px 0px 6px; }
+
+.home-table thead th:last-child { border-radius: 0px 6px 6px 0px; }
+
+.home-table tbody td { border-bottom: 1px solid rgb(233, 237, 243); }
+
+.home-table .home-col-no { width: 104px; }
+
+.home-table .home-col-center { width: 230px; text-align: center; }
+
+.home-table-empty { color: rgb(91, 101, 119); }
+
+.home-badge { display: inline-block; min-width: 76px; padding: 3px 16px; font-size: 14.5px; font-weight: 500; border: 1px solid transparent; border-radius: 999px; }
+
+.home-badge-baik { color: rgb(21, 128, 61); background-color: rgb(227, 246, 232); border-color: rgb(197, 235, 208); }
+
+.home-badge-memadai { color: rgb(212, 136, 6); background-color: rgb(255, 246, 222); border-color: rgb(251, 230, 174); }
+
+.home-badge-kurang { color: rgb(220, 38, 38); background-color: rgb(253, 232, 232); border-color: rgb(249, 201, 201); }
+
+.home-info { display: flex; gap: 14px; margin: 20px 0px 0px -11px; padding: 20px 18px; background-color: rgb(241, 245, 253); border: 1px solid rgb(207, 220, 245); border-radius: 8px; }
+
+.home-info-icon { font-size: 28px; color: rgb(11, 99, 246); }
+
+.home-info-title { font-size: 17px; font-weight: 600; line-height: 28px; color: rgb(11, 99, 246); }
+
+.home-info-list { line-height: 1.85; margin-top: 8px !important; padding-left: 18px !important; }
+
+.home-info-list span { display: inline-block; width: 110px; }
+
+.home-footer { padding: 36px 16px 32px; font-size: 14px; text-align: center; color: rgb(63, 74, 92); }
+
+.home-subtitle-badge { text-align: center; background-color: rgb(222, 235, 255); border-radius: 20px; font-weight: 500; padding: 0.3rem !important; margin-left: 18% !important; margin-right: 18% !important; }
+
+@media (max-width: 767.98px) {
+  .home-header { height: 130px; }
+  .home-header-inner { padding-top: 16px; }
+  .home-brand { gap: 10px; padding-right: 110px; }
+  .home-brand-logo-wrap { padding: 4px 10px 4px 6px; }
+  .home-brand-logo { width: 130px; height: auto; }
+  .home-brand-divider { height: 30px; }
+  .home-brand-name { font-size: 14px; }
+  .home-subtitle-badge { text-align: center; padding: 0.3rem; background-color: rgb(222, 235, 255); border-radius: 20px; font-weight: 500; font-size: 13px !important; margin-left: 0px !important; margin-right: 0px !important; }
+  .home-brand-sub { font-size: 10.5px; letter-spacing: 2px; }
+  .home-user-menu { top: 12px; right: 16px; gap: 4px; }
+  .home-header-action { width: 40px; height: 40px; font-size: 18px; }
+  .home-user-name { font-size: 12px; max-width: 140px; }
+  .home-logout-btn { padding: 4px 14px; font-size: 12px; }
+  .home-card { padding: 20px 14px 14px; margin-top: 2rem; }
+  .home-title { font-size: 24px; margin-bottom: 0.5rem !important; }
+  .home-subtitle br { display: none; }
+  .home-identity { padding: 18px 16px 20px; }
+  .home-identity-grid { grid-template-columns: 1fr; }
+  .home-result { padding: 18px 12px 12px; margin-top: 0.5rem; }
+  .home-info { margin-left: 0px; }
+  .home-table .home-col-no, .home-table .home-col-center { width: auto; }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .home-brand { padding-right: 220px; }
+  .home-brand-logo { width: 190px; }
+  .home-brand-name { font-size: 18px; }
+}
+
+@media (max-width: 575.98px) {
+  .home-brand { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .home-brand-divider { display: none; }
+  .home-brand-text { gap: 2px; }
+}
