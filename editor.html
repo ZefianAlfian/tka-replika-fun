@@ -94,7 +94,7 @@ function collect(){
   localStorage.setItem('tka_data', JSON.stringify(data));
 }
 document.getElementById('add').onclick=()=>{data.mapel.push({nama:'',nilai:'',predikat:'Baik'}); renderRows();};
-document.getElementById('save').onclick=()=>{collect(); location.href='index.html';};
+document.getElementById('save').onclick=()=>{collect(); location.href='masuk.html';};
 document.getElementById('preview').onclick=()=>{collect(); location.href='hasil.html';};
 document.getElementById('reset').onclick=()=>{data=JSON.parse(JSON.stringify(DEF)); localStorage.setItem('tka_data', JSON.stringify(data)); load();};
 load();

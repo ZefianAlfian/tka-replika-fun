@@ -1,6 +1,6 @@
 @charset "utf-8";
 
-@font-face { font-family: Ki; src: url("./Ki.woff") format("woff"), url("./Ki.ttf") format("truetype"); font-weight: normal; font-style: normal; }
+@font-face { font-family: Ki; src: url("../webfonts/Ki.woff") format("woff"), url("../webfonts/Ki.ttf") format("truetype"); font-weight: normal; font-style: normal; }
 
 .ki { font-size: 1rem; }
 

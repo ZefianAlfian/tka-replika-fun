@@ -2,7 +2,7 @@
 
 .btn.btn-primary:disabled { color: rgb(255, 255, 255); border-color: rgb(112, 112, 112); background-color: rgb(112, 112, 112) !important; }
 
-.auth-page { min-height: 100vh; margin: 0px; display: flex; flex-direction: column; font-family: Poppins, Helvetica, sans-serif; background-color: rgb(251, 252, 254); background-image: url("../images/icon/gambar _1.png"); background-size: 100% auto; background-position: center bottom; background-repeat: no-repeat; }
+.auth-page { min-height: 100vh; margin: 0px; display: flex; flex-direction: column; font-family: Poppins, Helvetica, sans-serif; background-color: rgb(251, 252, 254); background-image: url("../images/icon/gambar%20_1.png"); background-size: 100% auto; background-position: center bottom; background-repeat: no-repeat; }
 
 .auth-main { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 64px; width: 100%; max-width: 1164px; margin: 0px auto; padding: 48px 32px 24px; }
 
