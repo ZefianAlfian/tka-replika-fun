@@ -20,11 +20,21 @@ button.main{background:#3699ff;color:#fff;border:0;padding:11px 18px;border-radi
 button.ghost{background:#fff;border:1px solid #d1d5db;padding:11px 16px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
 button.small{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8px 12px;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer;font-family:inherit}
 .hint{font-size:11.5px;color:#9ca3af;margin-top:8px}
+footer.editor-footer{margin-top:22px;padding:18px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;font-size:12.5px;line-height:1.7;color:#4b5563}
+footer.editor-footer .ftitle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#111827;margin-bottom:8px}
+footer.editor-footer .ftitle svg{width:17px;height:17px;flex-shrink:0;color:#0b63f6}
+footer.editor-footer p{margin:0 0 8px}
+footer.editor-footer p:last-child{margin-bottom:0}
+footer.editor-footer a{color:#0b63f6;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+footer.editor-footer a:hover{text-decoration:underline}
+footer.editor-footer .repolink{display:inline-block;margin-top:2px}
+footer.editor-footer code{background:#f1f5fd;border:1px solid #dbe6fb;border-radius:5px;padding:1px 5px;font-size:11.5px;color:#1e3a8a}
 </style>
-    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32-v2.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16-v2.png?v=2">
-    <link rel="shortcut icon" href="/favicon-v2.ico?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-v2.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32-v3.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16-v3.png">
+    <link rel="shortcut icon" href="/favicon-v3.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-v3.png">
+    <meta name="theme-color" content="#002f8a">
 </head><body>
 <div class="wrap">
   <h1>Editor Replika TKA</h1>
@@ -53,6 +63,29 @@ button.small{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8
     <button class="ghost" id="preview">Lihat Hasil Langsung</button>
     <button class="ghost" id="reset">Reset ke default</button>
   </div>
+
+  <footer class="editor-footer">
+    <div class="ftitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6l-8-3z"/>
+        <path d="m8.8 12.2 2.3 2.3 4.1-4.6"/>
+      </svg>
+      <span>Data Anda tetap di perangkat Anda</span>
+    </div>
+    <p>
+      Semua data yang Anda masukkan di halaman ini <b>tidak dikirim dan tidak disimpan di server mana pun</b>.
+      Tidak ada API, tidak ada database, tidak ada endpoint yang menerima isian Anda. Seluruh proses — dari isian form
+      sampai perhitungan nilai dan predikat — berjalan <b>langsung di browser Anda</b> (JavaScript sisi klien) dan
+      disimpan hanya di <code>localStorage</code> perangkat Anda sendiri. Tutup/bersihkan data situs, data hilang.
+    </p>
+    <p>
+      Proyek ini <b>open source</b> — silakan baca sendiri seluruh kodenya, fork, atau laporkan masalah di:
+    </p>
+    <p><a class="repolink" href="https://github.com/ZefianAlfian/tka-replika-fun" target="_blank" rel="noopener noreferrer">github.com/ZefianAlfian/tka-replika-fun</a></p>
+    <p style="font-size:11.5px;color:#9ca3af">
+      Proyek iseng untuk latihan dan showcase UI. Bukan situs resmi Kemendikdasmen dan tidak berafiliasi dengan institusi mana pun.
+    </p>
+  </footer>
 </div>
 <script>
 const DEF = {
