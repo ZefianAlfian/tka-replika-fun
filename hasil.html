@@ -37,8 +37,7 @@
             <div class="home-header-action" aria-label="Profil Peserta">
                 <i class="fas fa-graduation-cap" aria-hidden="true"></i>
             </div>
-            <form id="logout-form" method="post" action="#">
-                
+            <form id="logout-form" method="get" action="masuk.html" onsubmit="return doLogout(event)">
                 <button type="submit" class="home-logout-btn">
                     Logout
                 </button>
@@ -177,5 +176,14 @@
     tb.appendChild(tr);
   });
 })();
+</script>
+
+<script>
+function doLogout(e){
+  if(e) e.preventDefault();
+  try{ sessionStorage.removeItem('tka_identity'); }catch(err){}
+  location.href = 'masuk.html';
+  return false;
+}
 </script>
 </body></html>
